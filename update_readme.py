@@ -46,7 +46,7 @@ def fetch_featured_repos(username: str) -> list[dict]:
         with urllib.request.urlopen(req, timeout=15) as resp:
             repos = json.loads(resp.read().decode("utf-8"))
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"Warning: GitHub API request failed ({exc}); using fallback projects.")
+        print(f"Warning: could not fetch repos ({exc}); returning empty list.")
         return []
 
     featured = []
@@ -56,40 +56,45 @@ def fetch_featured_repos(username: str) -> list[dict]:
         if repo.get("name", "").lower() == username.lower():
             continue
         topics = [t.lower() for t in repo.get("topics", [])]
-        if "featured" in topics or "project" in topics:
+        if "featured" in topics or "project" in topics or "projects" in topics:
             featured.append(repo)
+
+    featured.sort(key=lambda r: (r.get("stargazers_count", 0), r.get("updated_at", "")), reverse=True)
     return featured
 
 
 def build_projects_table(repos: list[dict]) -> str:
-    lines = [
-        "| Project | What it does | Focus |",
-        "| :--- | :--- | :--- |",
-    ]
-    if repos:
+    if not repos:
+        rows = FALLBACK_PROJECTS
+    else:
+        rows = []
         for repo in repos:
-            raw_name = repo.get("name", "Project")
-            display_name = raw_name.replace("-", " ").replace("_", " ").title()
-            html_url = repo.get("html_url", "")
-            desc = (repo.get("description") or "No description provided.").replace("|", "\\|").strip()
-            lang = repo.get("language") or "Software"
+            name = repo.get("name", "").replace("-", " ").replace("_", " ").strip()
+            url = repo.get("html_url", "")
+            desc = (repo.get("description") or "No description added yet.").strip()
+            lang = repo.get("language") or "Code"
             extra_topics = [
                 t.title()
                 for t in repo.get("topics", [])
-                if t.lower() not in ("featured", "project")
+                if t.lower() not in ("featured", "project", "projects")
             ]
             focus = f"{lang} + {extra_topics[0]}" if extra_topics else lang
-            lines.append(f"| [**{display_name}**]({html_url}) | {desc} | {focus} |")
-    else:
-        for proj in FALLBACK_PROJECTS:
-            lines.append(
-                f"| [**{proj['name']}**]({proj['url']}) | {proj['description']} | {proj['focus']} |"
-            )
+            rows.append({"name": name, "url": url, "description": desc, "focus": focus})
+
+    lines = [
+        "| Project | What it is | Focus |",
+        "| :--- | :--- | :--- |",
+    ]
+    for r in rows:
+        desc = r["description"].replace("|", "\\|")
+        lines.append(f"| **[{r['name']}]({r['url']})** | {desc} | {r['focus']} |")
     return "\n".join(lines)
 
 
-def build_certifications_table(certs_path: str) -> str:
-    with open(certs_path, "r", encoding="utf-8") as f:
+def build_certifications_table(path: str) -> str:
+    if not os.path.exists(path):
+        return "_No certifications added yet._"
+    with open(path, "r", encoding="utf-8") as f:
         certs = json.load(f)
 
     lines = [
