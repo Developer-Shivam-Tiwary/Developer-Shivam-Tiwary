@@ -46,7 +46,7 @@ def fetch_featured_repos(username: str) -> list[dict]:
         with urllib.request.urlopen(req, timeout=15) as resp:
             repos = json.loads(resp.read().decode("utf-8"))
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"Warning: could not fetch repos ({exc}); returning empty list.")
+        print(f"Warning: GitHub API request failed ({exc}); using fallback projects.")
         return []
 
     featured = []
