@@ -20,9 +20,12 @@
 ### Things I've built
 
 <!-- PROJECTS:START -->
-| Project | What it does | Focus |
+| Project | What it is | Focus |
 | :--- | :--- | :--- |
-| [**Codedesk Online Compiler**](https://github.com/Developer-Shivam-Tiwary/codedesk-online-compiler) | No description provided. | TypeScript |
+| **[basic calculator](https://github.com/Developer-Shivam-Tiwary/basic-calculator)** | Interactive web-based arithmetic calculator with responsive layout | JavaScript |
+| **[java number guessing game](https://github.com/Developer-Shivam-Tiwary/java-number-guessing-game)** | A simple Java CLI-based Number Guessing Game built to practice problem-solving, logical thinking, random number generation, loops, conditional statements, and user input handling. | Java + Beginner-Project |
+| **[EmployeePayrollSystem](https://github.com/Developer-Shivam-Tiwary/EmployeePayrollSystem)** | Core Java payroll engine with full CRUD, automated salary calculations (HRA, DA, PF, Tax), and salary slip generation | Java |
+| **[codedesk online compiler](https://github.com/Developer-Shivam-Tiwary/codedesk-online-compiler)** | Online code compiler and execution workspace built with TypeScript. | TypeScript |
 <!-- PROJECTS:END -->
 
 <p align="center">
