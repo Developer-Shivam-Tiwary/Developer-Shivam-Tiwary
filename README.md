@@ -22,9 +22,7 @@
 <!-- PROJECTS:START -->
 | Project | What it does | Focus |
 | :--- | :--- | :--- |
-| [**Employee Payroll Management System**](https://github.com/Developer-Shivam-Tiwary/EmployeePayrollSystem) | Core Java payroll engine with full CRUD, automated salary calculations (HRA, DA, PF, Tax), and salary slip generation | Core Java + OOP |
-| [**Number Guessing Game**](https://github.com/Developer-Shivam-Tiwary/java-number-guessing-game) | A simple Java CLI-based Number Guessing Game built to practice problem-solving, logical thinking, random number generation, loops, conditional statements, and user input handling. | Core Java + Basic Logic |
-| [**Basic Calculator**](https://github.com/Developer-Shivam-Tiwary/basic-calculator) | Interactive web-based arithmetic calculator with responsive layout | JavaScript + Frontend |
+| [**Codedesk Online Compiler**](https://github.com/Developer-Shivam-Tiwary/codedesk-online-compiler) | No description provided. | TypeScript |
 <!-- PROJECTS:END -->
 
 <p align="center">
